@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>隐藏人格测试 · 20题测出你的隐藏人格</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    color: #3d2c3f;
+    background:
+      radial-gradient(560px 420px at 8% -4%, #ffd9e8 0%, rgba(255,217,232,0) 62%),
+      radial-gradient(620px 460px at 96% 6%, #d9e4ff 0%, rgba(217,228,255,0) 60%),
+      radial-gradient(520px 520px at 50% 108%, #ffe9c9 0%, rgba(255,233,201,0) 62%),
+      linear-gradient(180deg, #fff7fa 0%, #f6f2ff 52%, #fff9f0 100%);
+    background-attachment: fixed;
+    min-height: 100dvh;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 22px 18px 40px; position: relative; }
+  .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif; }
+
+  /* floating deco */
+  .orb { position: fixed; border-radius: 50%; pointer-events: none; opacity: .55; filter: blur(2px); z-index: 0; }
+  .orb.a { width: 90px; height: 90px; left: -30px; top: 18%; background: radial-gradient(circle at 32% 30%, #fff, #ffb7d1 70%); animation: float 7s ease-in-out infinite; }
+  .orb.b { width: 56px; height: 56px; right: 4%; top: 12%; background: radial-gradient(circle at 32% 30%, #fff, #b7c8ff 72%); animation: float 9s ease-in-out infinite reverse; }
+  .orb.c { width: 40px; height: 40px; right: 12%; bottom: 14%; background: radial-gradient(circle at 32% 30%, #fff, #ffd9a0 72%); animation: float 8s ease-in-out infinite 1.2s; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+  @media (prefers-reduced-motion: reduce) { .orb { animation: none; } * { transition: none !important; animation-duration: .01s !important; } }
+
+  .screen { display: none; position: relative; z-index: 1; }
+  .screen.on { display: block; animation: rise .45s cubic-bezier(.22,.9,.32,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- start ---------- */
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,.78); border: 1px solid #ffd3e2; color: #d14d7e;
+    font-size: 12.5px; font-weight: 600; letter-spacing: .14em;
+    padding: 6px 14px; border-radius: 999px;
+  }
+  .badge i { width: 6px; height: 6px; border-radius: 50%; background: #ff5c8a; display: inline-block; }
+  h1.hero {
+    font-size: clamp(42px, 12vw, 58px); line-height: 1.14; margin: 20px 0 6px; font-weight: 900; letter-spacing: .01em;
+  }
+  h1.hero .grad {
+    background: linear-gradient(92deg, #ff5c8a 4%, #a06cd5 55%, #5b8def 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hook { font-size: 16.5px; line-height: 1.75; color: #6d5a72; margin: 10px 0 0; }
+  .hook b { color: #3d2c3f; }
+  .meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 4px; }
+  .meta span {
+    background: rgba(255,255,255,.8); border: 1px solid #efe3f2; border-radius: 12px;
+    padding: 8px 13px; font-size: 13px; color: #7a6780; font-weight: 600;
+  }
+  .meta span b { color: #d14d7e; font-size: 15px; }
+
+  .types-card {
+    margin-top: 22px; background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.9);
+    border-radius: 26px; padding: 20px 18px 16px;
+    box-shadow: 0 18px 44px rgba(190,120,180,.16);
+    backdrop-filter: blur(6px);
+  }
+  .types-card h2 { margin: 0 0 4px; font-size: 15px; letter-spacing: .06em; }
+  .types-card p { margin: 0 0 14px; font-size: 12.5px; color: #9a87a0; }
+  .types-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .type-chip { text-align: center; }
+  .type-chip .g {
+    width: 52px; height: 52px; margin: 0 auto 6px; border-radius: 18px;
+    display: grid; place-items: center; font-size: 23px; font-weight: 800; color: #fff;
+    box-shadow: inset 0 -8px 16px rgba(0,0,0,.12), 0 8px 18px rgba(160,110,180,.22);
+  }
+  .type-chip .n { font-size: 12.5px; font-weight: 700; color: #57445e; }
+  .type-chip .q { font-size: 11px; color: #b3a0b8; margin-top: 1px; }
+
+  .cta {
+    display: block; width: 100%; border: 0; cursor: pointer; margin-top: 24px;
+    padding: 18px; border-radius: 999px; font-size: 18px; font-weight: 800; letter-spacing: .08em; color: #fff;
+    background: linear-gradient(92deg, #ff5c8a, #a06cd5 60%, #5b8def);
+    box-shadow: 0 16px 34px rgba(255,92,138,.36);
+    transition: transform .15s ease, box-shadow .15s ease; min-height: 58px;
+    font-family: inherit;
+  }
+  .cta:active { transform: scale(.975); }
+  .fineprint { text-align: center; font-size: 12px; color: #b3a0b8; line-height: 1.7; margin: 16px 8px 0; }
+
+  /* ---------- quiz ---------- */
+  .quiz-top { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .back {
+    border: 1px solid #efe3f2; background: rgba(255,255,255,.85); color: #7a6780;
+    width: 40px; height: 40px; border-radius: 50%; font-size: 17px; cursor: pointer; flex: none;
+    display: grid; place-items: center; font-family: inherit;
+  }
+  .back:disabled { opacity: .35; }
+  .progress { flex: 1; height: 10px; border-radius: 999px; background: rgba(255,255,255,.75); border: 1px solid #f3e4f0; overflow: hidden; }
+  .progress i {
+    display: block; height: 100%; width: 0%; border-radius: 999px;
+    background: linear-gradient(90deg, #ff8fb0, #ff5c8a 45%, #a06cd5);
+    transition: width .45s cubic-bezier(.22,.9,.32,1);
+  }
+  .qcount { font-size: 13px; font-weight: 800; color: #d14d7e; min-width: 46px; text-align: right; font-variant-numeric: tabular-nums; }
+  .qcard {
+    margin-top: 18px; background: rgba(255,255,255,.86); border: 1px solid rgba(255,255,255,.95);
+    border-radius: 28px; padding: 26px 22px 22px;
+    box-shadow: 0 20px 48px rgba(190,120,180,.17);
+  }
+  .qcard.swap { animation: qin .38s cubic-bezier(.22,.9,.32,1) both; }
+  @keyframes qin { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+  .qtag { font-size: 12px; font-weight: 700; letter-spacing: .22em; color: #c39bd8; }
+  .qtext { font-size: 22px; line-height: 1.5; font-weight: 800; margin: 10px 0 22px; }
+  .opt {
+    display: flex; align-items: center; gap: 13px; width: 100%; text-align: left; cursor: pointer;
+    background: #fff; border: 1.5px solid #f0e2f2; border-radius: 18px;
+    padding: 15px 16px; margin-bottom: 11px; font-size: 15.5px; line-height: 1.55; color: #4c3a52;
+    font-family: inherit; min-height: 56px;
+    transition: border-color .15s ease, background .15s ease, transform .15s ease;
+  }
+  .opt .letter {
+    flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+    background: #fdf0f6; color: #d14d7e; font-size: 13px; font-weight: 800;
+    transition: background .15s ease, color .15s ease;
+  }
+  .opt:hover { border-color: #ffb7d1; }
+  .opt:active { transform: scale(.985); }
+  .opt.picked { border-color: #ff5c8a; background: #fff2f7; }
+  .opt.picked .letter { background: linear-gradient(135deg, #ff5c8a, #a06cd5); color: #fff; }
+  .quiz-hint { text-align: center; font-size: 12.5px; color: #b3a0b8; margin-top: 18px; }
+
+  /* ---------- analyzing ---------- */
+  .analyzing { text-align: center; padding: 90px 10px 60px; }
+  .rings { position: relative; width: 150px; height: 150px; margin: 0 auto 30px; }
+  .rings i {
+    position: absolute; inset: 0; border-radius: 50%;
+    border: 2px solid transparent; border-top-color: #ff5c8a; border-right-color: #a06cd5;
+    animation: spin 1.1s linear infinite;
+  }
+  .rings i:nth-child(2) { inset: 16px; border-top-color: #a06cd5; border-right-color: #5b8def; animation-duration: 1.6s; animation-direction: reverse; }
+  .rings i:nth-child(3) { inset: 32px; border-top-color: #ffb7d1; border-right-color: #ffd9a0; animation-duration: 2.2s; }
+  .rings .core {
+    position: absolute; inset: 48px; border-radius: 50%; display: grid; place-items: center;
+    background: linear-gradient(135deg, #ff5c8a, #a06cd5); color: #fff; font-size: 24px; font-weight: 900;
+    box-shadow: 0 14px 30px rgba(200,100,190,.4);
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .analyzing h2 { font-size: 21px; margin: 0 0 8px; }
+  .analyzing p { color: #9a87a0; font-size: 14px; margin: 0; min-height: 20px; }
+
+  /* ---------- result / poster ---------- */
+  .poster {
+    border-radius: 30px; padding: 34px 26px 28px; color: #fff; position: relative; overflow: hidden;
+    box-shadow: 0 26px 56px rgba(140,90,170,.35);
+    animation: posterIn .6s cubic-bezier(.2,.9,.3,1.15) both;
+  }
+  @keyframes posterIn { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+  .poster::before, .poster::after {
+    content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.16); pointer-events: none;
+  }
+  .poster::before { width: 260px; height: 260px; right: -90px; top: -110px; }
+  .poster::after { width: 170px; height: 170px; left: -70px; bottom: -80px; background: rgba(255,255,255,.12); }
+  .poster .p-top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+  .poster .p-brand { font-size: 12px; letter-spacing: .3em; font-weight: 700; opacity: .92; }
+  .poster .p-no { font-size: 12px; font-weight: 700; background: rgba(255,255,255,.22); padding: 4px 11px; border-radius: 999px; }
+  .poster .p-glyph {
+    width: 104px; height: 104px; margin: 30px auto 18px; border-radius: 32px; position: relative; z-index: 1;
+    display: grid; place-items: center; font-size: 54px; font-weight: 900;
+    background: rgba(255,255,255,.2); border: 1.5px solid rgba(255,255,255,.45);
+    box-shadow: inset 0 2px 14px rgba(255,255,255,.35), 0 16px 34px rgba(0,0,0,.16);
+    backdrop-filter: blur(3px);
+  }
+  .poster .p-label { text-align: center; font-size: 13px; letter-spacing: .34em; opacity: .9; position: relative; z-index: 1; }
+  .poster .p-name { text-align: center; font-size: 46px; font-weight: 900; letter-spacing: .06em; margin: 8px 0 6px; position: relative; z-index: 1; text-shadow: 0 4px 22px rgba(0,0,0,.18); }
+  .poster .p-tag { text-align: center; font-size: 16.5px; font-weight: 700; opacity: .96; position: relative; z-index: 1; }
+  .poster .p-quote {
+    text-align: center; font-size: 14.5px; line-height: 1.8; opacity: .94;
+    margin: 20px 6px 0; padding-top: 18px; border-top: 1px dashed rgba(255,255,255,.45);
+    position: relative; z-index: 1;
+  }
+  .poster .p-keys { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 18px; position: relative; z-index: 1; }
+  .poster .p-keys span {
+    background: rgba(255,255,255,.24); border: 1px solid rgba(255,255,255,.4);
+    padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  }
+  .poster .p-foot { text-align: center; margin-top: 24px; font-size: 11.5px; letter-spacing: .18em; opacity: .85; position: relative; z-index: 1; }
+
+  .detail {
+    margin-top: 18px; background: rgba(255,255,255,.86); border: 1px solid rgba(255,255,255,.95);
+    border-radius: 26px; padding: 24px 22px 10px;
+    box-shadow: 0 18px 44px rgba(190,120,180,.15);
+  }
+  .detail h3 { font-size: 15px; margin: 0 0 10px; letter-spacing: .05em; }
+  .detail h3 .dot { color: #ff5c8a; }
+  .detail p { font-size: 15px; line-height: 1.85; color: #5d4a63; margin: 0 0 20px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .two .box { border-radius: 18px; padding: 15px 15px 6px; }
+  .two .good { background: #fdf0f6; }
+  .two .blind { background: #eef2ff; }
+  .two h4 { margin: 0 0 8px; font-size: 13.5px; }
+  .two .good h4 { color: #d14d7e; } .two .blind h4 { color: #5b6fd6; }
+  .two p { font-size: 13.5px; line-height: 1.75; margin-bottom: 10px; }
+  .bars { margin-bottom: 8px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; }
+  .bar-row .bn { width: 58px; font-weight: 700; color: #57445e; flex: none; }
+  .bar-row .track { flex: 1; height: 9px; border-radius: 999px; background: #f3e8f5; overflow: hidden; }
+  .bar-row .track i { display: block; height: 100%; width: 0; border-radius: 999px; transition: width .9s cubic-bezier(.22,.9,.32,1) .25s; }
+  .bar-row .bv { width: 38px; text-align: right; color: #9a87a0; font-variant-numeric: tabular-nums; flex: none; }
+
+  .actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; margin-top: 20px; }
+  .btn {
+    border: 0; cursor: pointer; padding: 16px 10px; border-radius: 999px;
+    font-size: 16px; font-weight: 800; letter-spacing: .04em; font-family: inherit; min-height: 54px;
+    transition: transform .15s ease;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-main { color: #fff; background: linear-gradient(92deg, #ff5c8a, #a06cd5); box-shadow: 0 14px 30px rgba(255,92,138,.34); }
+  .btn-ghost { color: #8a5aa8; background: rgba(255,255,255,.9); border: 1.5px solid #e8d5f2; }
+  .btn-copy { width: 100%; margin-top: 12px; color: #7a6780; background: rgba(255,255,255,.75); border: 1.5px dashed #e0cbe8; font-size: 14.5px; padding: 13px; min-height: 48px; }
+  .share-tip { text-align: center; font-size: 13px; color: #9a87a0; line-height: 1.75; margin: 16px 6px 0; }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    transform: translate(-50%, 16px); background: rgba(61,44,63,.92); color: #fff;
+    padding: 12px 22px; border-radius: 999px; font-size: 14px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; z-index: 50;
+    max-width: 88vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
+  .confetti i { position: absolute; top: -14px; border-radius: 3px; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(108vh) rotate(680deg); } }
+
+  @media (min-width: 720px) {
+    .wrap { padding-top: 44px; }
+    .qtext { font-size: 24px; }
+  }
+  @media (max-width: 380px) {
+    .two { grid-template-columns: 1fr; }
+    .poster .p-name { font-size: 40px; }
+    .type-chip .g { width: 46px; height: 46px; font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+<main class="wrap">
+
+  <!-- 开始 -->
+  <section class="screen on" id="scr-start">
+    <span class="badge"><i></i>趣味性格测试 · 隐藏人格</span>
+    <h1 class="hero">你藏起来的<br /><span class="grad">那一面人格</span><br />是什么？</h1>
+    <p class="hook">白天的你，和深夜的你，可能完全是两个人。<br /><b>20 道题，约 2 分钟</b>，测出你不轻易示人的隐藏人格——结果准不准，你说了算。</p>
+    <div class="meta">
+      <span><b>20</b> 道题</span>
+      <span><b>8</b> 种隐藏人格</span>
+      <span>约 <b>2</b> 分钟</span>
+      <span>结果可保存海报</span>
+    </div>
+    <div class="types-card">
+      <h2>8 种隐藏人格，你是哪一种？</h2>
+      <p>凭第一直觉作答，不要想太久——隐藏人格就藏在下意识里。</p>
+      <div class="types-grid" id="types-grid"></div>
+    </div>
+    <button class="cta" id="btn-start" type="button">开始测试 →</button>
+    <p class="fineprint">娱乐测试，结果仅供参考，不构成任何心理或医学诊断。<br />不收集任何个人信息，答完即出结果。</p>
+  </section>
+
+  <!-- 答题 -->
+  <section class="screen" id="scr-quiz">
+    <div class="quiz-top">
+      <button class="back" id="btn-back" type="button" aria-label="上一题">‹</button>
+      <div class="progress"><i id="progress-fill"></i></div>
+      <div class="qcount" id="qcount">1 / 20</div>
+    </div>
+    <div class="qcard" id="qcard">
+      <div class="qtag" id="qtag">QUESTION 01</div>
+      <div class="qtext" id="qtext"></div>
+      <div id="opts"></div>
+    </div>
+    <p class="quiz-hint">凭第一直觉选，选完自动进入下一题</p>
+  </section>
+
+  <!-- 分析中 -->
+  <section class="screen" id="scr-loading">
+    <div class="analyzing">
+      <div class="rings"><i></i><i></i><i></i><div class="core">?</div></div>
+      <h2>正在解读你的隐藏人格…</h2>
+      <p id="loading-text">翻看你的下意识选择</p>
+    </div>
+  </section>
+
+  <!-- 结果 -->
+  <section class="screen" id="scr-result">
+    <div class="poster" id="poster">
+      <div class="p-top"><span class="p-brand">隐藏人格测试</span><span class="p-no" id="p-no">NO.1 / 8</span></div>
+      <div class="p-glyph serif" id="p-glyph">夜</div>
+      <div class="p-label">你 的 隐 藏 人 格 是</div>
+      <div class="p-name" id="p-name">夜行者</div>
+      <div class="p-tag" id="p-tag"></div>
+      <div class="p-quote serif" id="p-quote"></div>
+      <div class="p-keys" id="p-keys"></div>
+      <div class="p-foot">20 题测出你的隐藏人格 · 你是哪一种？</div>
+    </div>
+
+    <div class="detail">
+      <h3><span class="dot">◆</span> 人格解读</h3>
+      <p id="d-desc"></p>
+      <div class="two">
+        <div class="box good"><h4>✦ 你的隐藏优势</h4><p id="d-good"></p></div>
+        <div class="box blind"><h4>◎ 容易踩的盲点</h4><p id="d-blind"></p></div>
+      </div>
+      <h3><span class="dot">◆</span> 和你相处的方式</h3>
+      <p id="d-with"></p>
+      <h3><span class="dot">◆</span> 与你最合拍的隐藏人格</h3>
+      <p><b id="d-mate" style="color:#d14d7e;font-size:16px;"></b><span id="d-mate-why"></span></p>
+      <h3><span class="dot">◆</span> 你的人格能量分布</h3>
+      <div class="bars" id="bars"></div>
+      <p style="font-size:12.5px;color:#b3a0b8;margin:4px 0 14px;">占比越高，说明这一面在你的选择里出现得越频繁。</p>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-main" id="btn-save" type="button">保存结果海报</button>
+      <button class="btn btn-ghost" id="btn-again" type="button">再测一次</button>
+    </div>
+    <button class="btn btn-copy" id="btn-copy" type="button">复制结果文案，发给朋友猜猜看</button>
+    <p class="share-tip">保存海报或截图上面的卡片，<br />发到小红书 / 朋友圈，看看朋友测出来是什么。</p>
+    <p class="fineprint">娱乐测试，结果仅供参考，不构成任何心理或医学诊断。</p>
+  </section>
+
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* 8 种隐藏人格：glyph 单字印章 / grad 海报渐变 */
+var TYPES = [
+  { name:"夜行者", glyph:"夜", tag:"越夜越清醒的灵魂",
+    grad:["#2b2a5e","#6a4a9e","#c65d8f"], chip:"#5a4a9e",
+    quote:"「白天把自己借给世界，深夜才把自己还给自己。」",
+    keys:["深夜灵感","独处充电","慢热真诚"],
+    desc:"白天的你看起来随和好相处，甚至有点安静；但一到深夜，你的脑子才真正开机。那些白天没说出口的话、没想通的事，都会在夜里慢慢排好队。你不是不合群，你只是需要独处来把电充满——一个人的时间对你来说不是孤独，是回血。",
+    good:"感受力极强，能察觉别人忽略的细节；一旦认定一个人或一件事，会投入得非常深、非常久。",
+    blind:"容易在深夜想太多，把小事在脑子里演成连续剧；情绪都自己消化，身边人常常猜不到你累了。",
+    mate:"观察者", mateWhy:"一个深夜想通一切，一个白天看透一切，沉默都懂彼此。",
+    with:"别催他立刻表态，给他留一点独处空间；深夜愿意跟你聊心事，就是他把你当自己人的信号。" },
+  { name:"治愈系", glyph:"愈", tag:"自带柔光的人间小太阳",
+    grad:["#ff8f6b","#ff5c8a","#ffb35c"], chip:"#ff7a7a",
+    quote:"「你随口的一句没事，真的能把人从低谷里捞起来。」",
+    keys:["共情力强","温暖可靠","情绪稳定"],
+    desc:"你身上有一种让人放松的气场，朋友难过时第一个想到的就是你。你擅长倾听，也总能说出恰到好处的安慰。表面看你温温柔柔，其实内心很有力量——你的柔软不是软弱，是见过风浪之后依然选择温柔。",
+    good:"共情和包容力拉满，是团队和关系里的黏合剂；你给的安全感，别人很难替代。",
+    blind:"习惯先照顾所有人，最后才想起自己；不好意思拒绝，累积的委屈容易在某天一起爆发。",
+    mate:"守护者", mateWhy:"你温暖所有人，他默默护着你，刚好互补。",
+    with:"多问问他「你呢，你还好吗」；他的付出别当理所当然，一句谢谢他能记很久。" },
+  { name:"野心家", glyph:"野", tag:"不声张，但一直在赢",
+    grad:["#8e2a3c","#d14d5e","#f08a4b"], chip:"#c2435a",
+    quote:"「你不爱喊口号，你只爱把目标一个个划掉。」",
+    keys:["目标感强","执行力满","不服输"],
+    desc:"你心里一直有一张清单，别人还在犹豫，你已经在路上了。你不太爱在人前表现野心，甚至显得低调，但每一步都算得清清楚楚。输一次没关系，你会复盘、调整、再来——你最怕的不是失败，是原地踏步。",
+    good:"目标感和执行力都很强，抗压能力一流；越是难搞的局面，越能激起你的斗志。",
+    blind:"容易把休息当成偷懒，长期绷太紧；对自己要求太高，赢了也很难真正开心庆祝。",
+    mate:"理性派", mateWhy:"你负责冲锋定目标，他负责拆解排风险，组合无敌。",
+    with:"别用「差不多就行」劝他，直接给他具体目标和反馈；认可他的努力，比夸他聪明更管用。" },
+  { name:"观察者", glyph:"观", tag:"看破不说破的清醒派",
+    grad:["#1f4d5a","#2e7d8c","#6fb7a5"], chip:"#2e7d8c",
+    quote:"「你不抢话，但你什么都看在眼里。」",
+    keys:["洞察力强","冷静克制","一针见血"],
+    desc:"你在人群里话不多，但谁真谁假、局面往哪走，你心里门儿清。你习惯先看、先听、先想，再决定要不要开口。所以你一开口，往往就是关键的那一句。你的清醒不是冷漠，是你把热情留给了值得的人和事。",
+    good:"洞察力和判断力出众，不容易被情绪和氛围带跑；做决定前想得比大多数人深一层。",
+    blind:"想得太多、说得太少，容易被误会成冷淡或不在乎；错过一些需要先行动再想的机会。",
+    mate:"夜行者", mateWhy:"你看破不说破，他深夜才开口，频率出奇一致。",
+    with:"别逼他当场表态，给他观察的时间；他愿意主动分享看法时，请认真听，那是精华。" },
+  { name:"浪漫派", glyph:"浪", tag:"把日子过成诗的人",
+    grad:["#a06cd5","#e06ba8","#ffb7d1"], chip:"#c06bb8",
+    quote:"「别人过日子，你在收集日子里的光。」",
+    keys:["仪式感","想象力丰富","热爱生活"],
+    desc:"你对美和氛围有天生的敏感：好看的晚霞、好听的歌、恰到好处的一句话，都能让你开心很久。你重视仪式感，纪念日、惊喜、小确幸一样不落。你的浪漫不是不切实际，是你拒绝把生活过成流水账。",
+    good:"创造力和感染力强，能把平淡的日子过出花来；和你在一起，生活质感直接拉满。",
+    blind:"情绪容易被氛围牵着走，期待落空时失落感加倍；有时太重感受，忽略现实的柴米油盐。",
+    mate:"冒险家", mateWhy:"你把日子过成诗，他带你去看远方，浪漫加倍。",
+    with:"记住他提过的小喜好，偶尔制造小惊喜；别嘲笑他的仪式感，那是他的快乐源泉。" },
+  { name:"理性派", glyph:"理", tag:"头脑冷静的拆解高手",
+    grad:["#2f4a8a","#4a7dd6","#6fc3df"], chip:"#4a6fc6",
+    quote:"「再乱的局面到你手里，都能拆成一步步。」",
+    keys:["逻辑清晰","遇事不慌","讲道理"],
+    desc:"别人慌的时候，你已经在拆解问题了：先分清事实和情绪，再排优先级，最后给方案。你不喜欢被情绪推着走，做决定前总要过一遍逻辑。看起来有点「冷」，其实你只是把关心换成了行动——帮人把问题解决掉，就是你的温柔。",
+    good:"逻辑和条理一流，关键时刻靠得住；学习能力强，越复杂的问题越能激发你。",
+    blind:"容易忽略情绪层面的需求，一句「这有什么好哭的」能把人推远；对「没道理」的事耐心有限。",
+    mate:"野心家", mateWhy:"你拆解问题，他推进结果，是天生的搭档。",
+    with:"有事直说，别绕弯子；他讲方案时不是不在乎你，那正是他在乎的方式。" },
+  { name:"冒险家", glyph:"险", tag:"人生就是要去试试",
+    grad:["#0e7a5f","#22a37c","#a8c256"], chip:"#1d9e75",
+    quote:"「你最怕的不是失败，是多年后说一句早知道。」",
+    keys:["行动派","好奇心爆棚","不怕试错"],
+    desc:"你的字典里没有「等以后」。新城市、新技能、新机会，你总是先冲上去试试再说。别人眼里的风险，在你眼里是故事的开头。你的人生信条很简单：试错的成本，远低于后悔的成本。和你在一起，永远不缺新鲜事。",
+    good:"行动力和适应力极强，机会嗅觉敏锐；你的热情能带动身边所有人动起来。",
+    blind:"新鲜感退了就容易腻，收尾和坚持是你的功课；冲太快时，容易忽略风险和身边人的节奏。",
+    mate:"浪漫派", mateWhy:"你带他去冒险，他把冒险过成仪式感。",
+    with:"别用「太危险了」拦他，陪他一起评估风险；给他自由，他反而更愿意回来分享。" },
+  { name:"守护者", glyph:"守", tag:"嘴上不说，行动全是爱",
+    grad:["#7a4a2b","#b07a45","#e0b36a"], chip:"#a8743f",
+    quote:"「你不擅长说爱，但你把爱都做成了日常。」",
+    keys:["靠谱担当","重情重义","默默付出"],
+    desc:"你不太会说漂亮话，但谁有事，你永远是第一个到场的。你把家人和朋友划进自己的保护圈，圈里的人，你护到底。你的爱不挂在嘴边，藏在顺路带的早餐、记得住的忌口、和一句「我来吧」里。稳重可靠，是大家对你的一致评价。",
+    good:"责任感和忠诚度拉满，答应的事一定做到；有你在，身边人心里就踏实。",
+    blind:"习惯硬扛，不肯示弱求助；付出太多又不说，容易被当成理所当然，心里默默委屈。",
+    mate:"治愈系", mateWhy:"你默默扛事，他一眼看穿你的累，轮流照顾。",
+    with:"主动分担，别总让他兜底；他难得开口求助时，务必接住——那对他很难。" }
+];
+
+/* 20 题 × 4 选项；选项后数字为对应人格下标（0-7），每种恰好出现 10 次 */
+var QUESTIONS = [
+  ["周五晚上突然空出来，你最想？", [["关灯刷剧，享受一个人的夜",0],["约朋友吃顿好的，聊聊近况",1],["把积压的目标往前推一格",2],["去个没去过的地方逛逛",6]]],
+  ["朋友群里，你通常是？", [["默默看大家聊，偶尔冒泡",3],["谁情绪低落就去安慰谁",1],["负责定计划、订位置",7],["提议去尝试新鲜玩法",6]]],
+  ["突然多了一笔意外小钱，你会？", [["存起来，规划怎么用最值",5],["给重要的人买份礼物",7],["投入到自己的目标里",2],["买那件惦记很久的心动好物",4]]],
+  ["旅行时你最在意什么？", [["风景和氛围感，出片最重要",4],["行程顺不顺、值不值票价",5],["能不能解锁没体验过的事",6],["同行的人开不开心",1]]],
+  ["压力很大的时候，你会？", [["深夜一个人慢慢消化",0],["先自己捋清楚，再决定要不要说",3],["列清单，一件件拆解解决",5],["夜跑或夜骑，吹吹晚风",0]]],
+  ["选一个理想房间，你选？", [["落地窗看夜景的高层",0],["暖光小窝，香薰蜡烛和鲜花",4],["整面书墙的工作室",5],["推开窗就是海的房间",4]]],
+  ["别人对你的第一印象多半是？", [["安静，有点神秘",3],["亲切好相处",1],["靠谱，值得托付",7],["有想法，气场强",2]]],
+  ["面对一个新机会，你的第一反应？", [["先评估风险和收益",5],["冲！试了再说",6],["看它离我的目标近不近",2],["想想会不会影响现在的生活",7]]],
+  ["你最受不了哪种情况？", [["计划被打乱、毫无条理",5],["被催着立刻表态",0],["真心被当成理所当然",7],["日子一成不变、毫无波澜",6]]],
+  ["你的手机相册里最多的是？", [["晚霞、天空和氛围感照片",4],["深夜的城市、月亮和路灯",0],["截图：资料、灵感、待办",3],["旅行和探店的打卡照",6]]],
+  ["做重要决定时，你主要靠？", [["逻辑分析，利弊列清楚",5],["直觉和心里的感觉",4],["看哪个更接近我的目标",2],["考虑对身边人的影响",7]]],
+  ["理想的周末是？", [["睡到自然醒，宅家充电",0],["和喜欢的人慢慢消磨时光",4],["一个人看展逛书店，慢慢逛",3],["去郊外或新地方放风",6]]],
+  ["在团队里，你常负责？", [["观察局势，给关键建议",3],["调节气氛，照顾大家情绪",1],["推进进度，盯紧结果",2],["兜底补位，哪里需要去哪里",7]]],
+  ["深夜睡不着，你脑子里在想？", [["复盘今天说过的话",0],["明天的安排和待办",5],["未来的计划和野心",2],["一些天马行空的想象",4]]],
+  ["最想拥有的超能力是？", [["读懂人心，看穿真假",3],["治愈所有人的烦恼",1],["瞬间移动，去任何地方",6],["时间暂停，多出几小时",5]]],
+  ["被当众夸奖时，你会？", [["有点不好意思，笑笑带过",0],["开心，也回夸对方",1],["心里默默定下更高目标",2],["觉得这是应该做的",7]]],
+  ["选一句最像你的座右铭：", [["慢慢来，比较快",3],["心之所向，素履以往",4],["不试试，怎么知道不行",6],["答应的事，就要做到",7]]],
+  ["朋友难过找你，你会？", [["安静陪着，听他说完",1],["帮他分析问题出在哪",5],["直接行动：订票、陪他出去散心",6],["默默把他的事安排妥当",7]]],
+  ["你藏得最深的一面是？", [["其实我野心很大",2],["其实我很需要被照顾",1],["其实我什么都看得明白",3],["其实我比看起来更感性",4]]],
+  ["如果人生是一部电影，你是？", [["深夜独白的主角",0],["温暖所有人的配角",1],["一路逆袭的主角",2],["看透一切的旁白",3]]]
+];
+
+var LETTERS = ["A","B","C","D"];
+var cur = 0, answers = [], busy = false, resultIdx = 0, resultScores = [];
+
+function $(id){ return document.getElementById(id); }
+function show(id){
+  ["scr-start","scr-quiz","scr-loading","scr-result"].forEach(function(s){
+    $(s).classList.toggle("on", s === id);
+  });
+  window.scrollTo(0, 0);
+}
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+
+/* 首页 8 人格预览 */
+(function(){
+  var html = "";
+  TYPES.forEach(function(t){
+    html += '<div class="type-chip"><div class="g serif" style="background:linear-gradient(140deg,' +
+      t.grad[0] + "," + t.grad[1] + "," + t.grad[2] + ')">' + t.glyph +
+      '</div><div class="n">' + t.name + '</div><div class="q">? ? ?</div></div>';
+  });
+  $("types-grid").innerHTML = html;
+})();
+
+function renderQ(){
+  var q = QUESTIONS[cur];
+  $("qcount").textContent = (cur + 1) + " / 20";
+  $("progress-fill").style.width = (cur / 20 * 100) + "%";
+  $("qtag").textContent = "QUESTION " + (cur + 1 < 10 ? "0" : "") + (cur + 1);
+  $("qtext").textContent = q[0];
+  $("btn-back").disabled = cur === 0;
+  var box = $("opts"); box.innerHTML = "";
+  q[1].forEach(function(opt, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "opt";
+    if (answers[cur] === i) b.classList.add("picked");
+    b.innerHTML = '<span class="letter">' + LETTERS[i] + '</span><span></span>';
+    b.children[1].textContent = opt[0];
+    b.addEventListener("click", function(){ pick(i, b); });
+    box.appendChild(b);
+  });
+  var card = $("qcard");
+  card.classList.remove("swap"); void card.offsetWidth; card.classList.add("swap");
+}
+
+function pick(i, btn){
+  if (busy) return; busy = true;
+  answers[cur] = i;
+  var opts = $("opts").children;
+  for (var k = 0; k < opts.length; k++) opts[k].classList.remove("picked");
+  btn.classList.add("picked");
+  $("progress-fill").style.width = ((cur + 1) / 20 * 100) + "%";
+  setTimeout(function(){
+    busy = false;
+    if (cur < 19) { cur++; renderQ(); }
+    else finish();
+  }, 300);
+}
+
+function finish(){
+  show("scr-loading");
+  var lines = ["翻看你的下意识选择", "对照 8 种隐藏人格", "找到最像你的那一面"];
+  var li = 0;
+  var timer = setInterval(function(){
+    li = Math.min(li + 1, lines.length - 1);
+    $("loading-text").textContent = lines[li];
+  }, 550);
+  /* 计分：总分最高胜出；平局看后 5 题权重；再平局按固定顺序，保证结果稳定 */
+  var scores = [0,0,0,0,0,0,0,0], late = [0,0,0,0,0,0,0,0];
+  answers.forEach(function(a, qi){
+    var t = QUESTIONS[qi][1][a][1];
+    scores[t]++; if (qi >= 15) late[t]++;
+  });
+  var best = 0;
+  for (var i = 1; i < 8; i++){
+    if (scores[i] > scores[best] ||
+        (scores[i] === scores[best] && late[i] > late[best])) best = i;
+  }
+  resultIdx = best; resultScores = scores;
+  setTimeout(function(){ clearInterval(timer); renderResult(); }, 1700);
+}
+
+function renderResult(){
+  var t = TYPES[resultIdx];
+  var poster = $("poster");
+  poster.style.background = "linear-gradient(155deg," + t.grad[0] + " 0%," + t.grad[1] + " 55%," + t.grad[2] + " 115%)";
+  $("p-no").textContent = "NO." + (resultIdx + 1) + " / 8";
+  $("p-glyph").textContent = t.glyph;
+  $("p-name").textContent = t.name;
+  $("p-tag").textContent = t.tag;
+  $("p-quote").textContent = t.quote;
+  $("p-keys").innerHTML = t.keys.map(function(k){ return "<span>" + k + "</span>"; }).join("");
+  $("d-desc").textContent = t.desc;
+  $("d-good").textContent = t.good;
+  $("d-blind").textContent = t.blind;
+  $("d-with").textContent = t.with;
+  $("d-mate").textContent = t.mate + " · ";
+  $("d-mate-why").textContent = t.mateWhy;
+  var order = resultScores.map(function(s, i){ return { s: s, i: i }; })
+    .sort(function(a, b){ return b.s - a.s || a.i - b.i; }).slice(0, 4);
+  $("bars").innerHTML = order.map(function(o){
+    var pct = Math.round(o.s / 20 * 100);
+    return '<div class="bar-row"><span class="bn">' + TYPES[o.i].name + '</span>' +
+      '<span class="track"><i data-w="' + Math.max(pct, 4) + '" style="background:linear-gradient(90deg,' +
+      TYPES[o.i].grad[1] + "," + TYPES[o.i].grad[2] + ')"></i></span>' +
+      '<span class="bv">' + pct + '%</span></div>';
+  }).join("");
+  show("scr-result");
+  requestAnimationFrame(function(){
+    setTimeout(function(){
+      document.querySelectorAll("#bars .track i").forEach(function(el){
+        el.style.width = el.getAttribute("data-w") + "%";
+      });
+    }, 60);
+  });
+  confetti(t);
+}
+
+function confetti(t){
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var box = document.createElement("div"); box.className = "confetti";
+  var colors = [t.grad[1], t.grad[2], "#ffb7d1", "#ffd9a0", "#b7c8ff"];
+  for (var i = 0; i < 46; i++){
+    var p = document.createElement("i");
+    var size = 6 + Math.random() * 7;
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.width = size + "px"; p.style.height = size * (0.5 + Math.random()) + "px";
+    p.style.background = colors[i % colors.length];
+    p.style.animationDuration = (1.6 + Math.random() * 1.6) + "s";
+    p.style.animationDelay = (Math.random() * 0.5) + "s";
+    if (Math.random() > 0.5) p.style.borderRadius = "50%";
+    box.appendChild(p);
+  }
+  document.body.appendChild(box);
+  setTimeout(function(){ box.remove(); }, 4200);
+}
+
+/* 保存海报：canvas 绘制 1080×1440 */
+function wrapText(ctx, text, maxWidth){
+  var lines = [], line = "";
+  for (var i = 0; i < text.length; i++){
+    var test = line + text[i];
+    if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = text[i]; }
+    else line = test;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function savePoster(){
+  var t = TYPES[resultIdx];
+  var W = 1080, H = 1440;
+  var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  var ctx = cv.getContext("2d");
+  var g = ctx.createLinearGradient(0, 0, W * 0.7, H);
+  g.addColorStop(0, t.grad[0]); g.addColorStop(0.55, t.grad[1]); g.addColorStop(1, t.grad[2]);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(255,255,255,0.14)";
+  ctx.beginPath(); ctx.arc(W - 60, 60, 300, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(30, H - 40, 220, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,0.10)";
+  ctx.beginPath(); ctx.arc(W * 0.85, H * 0.62, 130, 0, Math.PI * 2); ctx.fill();
+  var FONT = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+  var SERIF = '"Songti SC","STSong","SimSun",serif';
+  ctx.fillStyle = "#fff"; ctx.textAlign = "left";
+  ctx.font = "700 34px " + FONT;
+  ctx.fillText("隐 藏 人 格 测 试", 72, 104);
+  ctx.textAlign = "right";
+  ctx.font = "700 32px " + FONT;
+  ctx.fillText("NO." + (resultIdx + 1) + " / 8", W - 72, 104);
+  /* 印章字 */
+  var gx = W / 2 - 120, gy = 190;
+  ctx.fillStyle = "rgba(255,255,255,0.20)";
+  roundRect(ctx, gx, gy, 240, 240, 64); ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.55)"; ctx.lineWidth = 3;
+  roundRect(ctx, gx, gy, 240, 240, 64); ctx.stroke();
+  ctx.fillStyle = "#fff"; ctx.textAlign = "center";
+  ctx.font = "900 132px " + SERIF;
+  ctx.fillText(t.glyph, W / 2, gy + 168);
+  ctx.font = "500 34px " + FONT;
+  ctx.fillText("你 的 隐 藏 人 格 是", W / 2, 540);
+  ctx.font = "900 118px " + FONT;
+  ctx.fillText(t.name, W / 2, 676);
+  ctx.font = "700 44px " + FONT;
+  ctx.fillText(t.tag, W / 2, 752);
+  /* 分隔虚线 */
+  ctx.strokeStyle = "rgba(255,255,255,0.5)"; ctx.lineWidth = 2;
+  ctx.setLineDash([10, 10]);
+  ctx.beginPath(); ctx.moveTo(110, 822); ctx.lineTo(W - 110, 822); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.font = "500 40px " + SERIF;
+  var qlines = wrapText(ctx, t.quote, W - 240);
+  qlines.forEach(function(l, i){ ctx.fillText(l, W / 2, 902 + i * 62); });
+  /* 关键词胶囊 */
+  ctx.font = "700 36px " + FONT;
+  var widths = t.keys.map(function(k){ return ctx.measureText(k).width + 64; });
+  var total = widths.reduce(function(a, b){ return a + b; }, 0) + 24 * (t.keys.length - 1);
+  var x = (W - total) / 2, y = 902 + qlines.length * 62 + 36;
+  t.keys.forEach(function(k, i){
+    ctx.fillStyle = "rgba(255,255,255,0.24)";
+    roundRect(ctx, x, y, widths[i], 72, 36); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 2;
+    roundRect(ctx, x, y, widths[i], 72, 36); ctx.stroke();
+    ctx.fillStyle = "#fff";
+    ctx.fillText(k, x + widths[i] / 2, y + 49);
+    x += widths[i] + 24;
+  });
+  ctx.font = "500 32px " + FONT;
+  ctx.fillStyle = "rgba(255,255,255,0.92)";
+  ctx.fillText("20 题测出你的隐藏人格 · 你是哪一种？", W / 2, H - 96);
+  ctx.font = "400 26px " + FONT;
+  ctx.fillStyle = "rgba(255,255,255,0.75)";
+  ctx.fillText("娱乐测试，结果仅供参考", W / 2, H - 50);
+
+  var done = function(url){
+    var a = document.createElement("a");
+    a.href = url; a.download = "隐藏人格-" + t.name + ".png";
+    document.body.appendChild(a); a.click(); a.remove();
+    toast("海报已生成，去相册/下载里看看");
+  };
+  if (cv.toBlob) {
+    cv.toBlob(function(blob){
+      if (blob) done(URL.createObjectURL(blob));
+      else done(cv.toDataURL("image/png"));
+    }, "image/png");
+  } else done(cv.toDataURL("image/png"));
+}
+
+$("btn-start").addEventListener("click", function(){
+  cur = 0; answers = []; show("scr-quiz"); renderQ();
+});
+$("btn-back").addEventListener("click", function(){
+  if (cur > 0 && !busy) { cur--; renderQ(); }
+});
+$("btn-again").addEventListener("click", function(){
+  cur = 0; answers = []; show("scr-start");
+});
+$("btn-save").addEventListener("click", savePoster);
+$("btn-copy").addEventListener("click", function(){
+  var t = TYPES[resultIdx];
+  var text = "我测出的隐藏人格是【" + t.name + "】——" + t.tag + "。" + t.quote +
+    " 关键词：" + t.keys.join(" / ") + "。20题测出你的隐藏人格，你是哪一种？";
+  function ok(){ toast("文案已复制，去发给朋友吧"); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(ok, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); ok(); }
+    catch (e) { toast("复制失败，长按海报截图分享也可以"); }
+    ta.remove();
+  }
+});
+
+/* 调试入口：?demo=result 预览结果页（验收截图用） */
+if (/[?&]demo=result/.test(location.search)) {
+  answers = QUESTIONS.map(function(){ return 0; });
+  var s = [0,0,0,0,0,0,0,0];
+  answers.forEach(function(a, qi){ s[QUESTIONS[qi][1][a][1]]++; });
+  resultScores = s; resultIdx = s.indexOf(Math.max.apply(null, s));
+  renderResult();
+} else if (/[?&]demo=quiz/.test(location.search)) {
+  cur = 2; answers = [0, 1]; show("scr-quiz"); renderQ();
+}
+</script>
+</body>
+</html>
